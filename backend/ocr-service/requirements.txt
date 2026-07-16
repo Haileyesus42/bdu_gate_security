@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pillow
+numpy
+
+# Real recognition engine (OCR_ENGINE=paddleocr-vl). Heavy — paddlepaddle pulls in a
+# large native wheel and the model weights download on first use. Not required for
+# OCR_ENGINE=mock, which is the default for local dev.
+# paddleocr>=3.4.0
+# paddlepaddle>=3.3.1

@@ -1,0 +1,22 @@
+services:
+  ocr-service:
+    build: ./ocr-service
+    ports:
+      - "8100:8100"
+    environment:
+      OCR_ENGINE: mock
+
+  api:
+    build: ./api
+    ports:
+      - "8000:8000"
+    environment:
+      BIT_OCR_SERVICE_URL: http://ocr-service:8100
+      BIT_DATABASE_URL: sqlite:////data/bit_hardware_verification.db
+    volumes:
+      - api-data:/data
+    depends_on:
+      - ocr-service
+
+volumes:
+  api-data:
